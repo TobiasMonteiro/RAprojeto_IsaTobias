@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no," />
+        <title>Sistema Solar AR</title>
+        <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+        <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+        <style>
+            body {
+                margin: 0; overflow: hidden;
+            }
+            #info {
+                position: fixed;
+                top: 10px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 1000;
+                background: rgba(0,0,0,0.85);
+                color: white;
+                padding: 15px 15px;
+                border-radius: 15px;
+                font-family: Arial;
+                font-size: 22px;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="info">📷 Aponta para um marcador!</div>
+        
+        <a-scene id="scene" renderer="anisotropy: 8; foveationLevel: 1; physicallyCorrectLights: true; colorManagement: true; logarithmicDepthBuffer: false" stats="false" reflection="directionalLight:a-light#light2" embedded arjs="debugUIEnabled: false; sourceType: webcam; trackingMethod: best; patternRatio: 0.9" gesture-detector vr-mode-ui="enabled: false">
+            <a-assets>
+                <img id="sunAbd" src="./assets/sun_abd.jpg">
+                <img id="earthAbd" src="./assets/earth_abd.jpg">
+                <img id="earthNrm" src="./assets/earth_nrm.jpg">
+                <img id="earthRgh" src="./assets/earth_rgh.jpg">
+                <img id="marsAbd" src="./assets/mars_abd.jpg">
+                <img id="marsNrm" src="./assets/mars_nrm.jpg">
+                <img id="venusAbd" src="./assets/venus_abd.jpg">
+                <img id="venusNrm" src="./assets/venus_nrm.jpg">
+                <img id="venusAtmAbd" src="./assets/venus_atm_abd.png">
+                <img id="jupiterAbd" src="./assets/jupiter_abd.jpg">
+                <img id="jupiterNrm" src="./assets/jupiter_nrm.jpg">
+                <img id="mercuryAbd" src="./assets/mercury_abd.jpg">
+                <img id="mercuryNrm" src="./assets/mercury_nrm.jpg">
+                <img id="saturnAbd" src="./assets/saturn_abd.jpg">
+                <img id="saturnRingAbd" src="./assets/saturn_ring_abd.png">
+                <img id="uranusAbd" src="./assets/uranus_abd.jpg">
+                <img id="neptuneAbd" src="./assets/neptune_abd.jpg">
+                <a-asset-item id="saturnRingModel" src="./assets/saturn_ring.gltf"></a-asset-item>
+                <audio id="audioMercurio" src="./assets/mercurio.mp3" preload="auto"></audio>
+                <audio id="audioVenus" src="./assets/venus.mp3" preload="auto"></audio>
+                <audio id="audioTerra" src="./assets/terra.mp3" preload="auto"></audio>
+                <audio id="audioMarte" src="./assets/marte.mp3" preload="auto"></audio>
+                <audio id="audioJupiter" src="./assets/jupiter.mp3" preload="auto"></audio>
+                <audio id="audioSaturno" src="./assets/saturno.mp3" preload="auto"></audio>
+                <audio id="audioUrano" src="./assets/urano.mp3" preload="auto"></audio>
+                <audio id="audioNetuno" src="./assets/neptuno.mp3" preload="auto"></audio>
+            </a-assets>
+            
+            <!-- SOL (sem áudio) -->
+            <a-marker type="pattern" url="./marcadores/pattern-sun.patt" id="markerSol">
+                <a-sphere src="#sunAbd" radius="0.8" position="0 1 0" material="shader: flat" geometry="segmentsHeight: 32; segmentsWidth: 64"
+                    animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+                </a-sphere>
+            </a-marker>
+            
+            <!-- MERCÚRIO -->
+            <a-marker type="pattern" url="./marcadores/pattern-mercury.patt" id="markerMercurio">
+                <a-sphere radius="0.4" position="0 0.8 0" geometry="segmentsHeight: 32; segmentsWidth: 64"
+                material="roughness: 1; src: #mercuryAbd; normalMap: #mercuryNrm; normalScale: 2 2"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+                </a-sphere>
+                <a-light type="point" color="#ffffff" intensity="10" position="0 0.8 2.6"></a-light>
+            </a-marker>
+            
+            <!-- VÉNUS -->
+            <a-marker type="pattern" url="./marcadores/pattern-venus.patt" id="markerVenus">
+                <a-sphere radius="0.45" position="0 0.8 0" geometry="segmentsHeight: 32; segmentsWidth: 64"
+                material="roughness: 1; src: #venusAbd; normalMap: #venusNrm"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 12000; easing: linear">
+                    <a-sphere radius="0.45" position="0 0 0" geometry="segmentsHeight: 32; segmentsWidth: 64"
+                    material="roughness: 1; src: #venusAtmAbd; transparent: true">
+                    </a-sphere>
+                </a-sphere>
+                <a-light type="point" color="#ffffff" intensity="10" position="0 0.8 2.6"></a-light>
+            </a-marker>
+            
+            <!-- TERRA -->
+            <a-marker type="pattern" url="./marcadores/pattern-earth.patt" id="markerTerra">
+                <a-sphere radius="0.5" position="0 0.8 0" geometry="segmentsHeight: 32; segmentsWidth: 64"
+                material="roughness: 1; src: #earthAbd; roughnessMap: #earthRgh; normalMap: #earthNrm"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 8000; easing: linear">
+                </a-sphere>
+                <a-light type="point" color="#ffffff" intensity="10" position="0 0.8 2.6"></a-light>
+            </a-marker>
+            
+            <!-- MARTE -->
+            <a-marker type="pattern" url="./marcadores/pattern-mars.patt" id="markerMarte">
+                <a-sphere radius="0.4" position="0 0.8 0" geometry="segmentsHeight: 32; segmentsWidth: 64"
+                material="roughness: 1; src: #marsAbd; normalMap: #marsNrm"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 9000; easing: linear">
+                </a-sphere>
+                <a-light type="point" color="#ffffff" intensity="10" position="0 0.8 2.6"></a-light>
+            </a-marker>
+            
+            <!-- JÚPITER -->
+            <a-marker type="pattern" url="./marcadores/pattern-jupiter.patt" id="markerJupiter">
+                <a-sphere radius="0.6" position="0 1 0" geometry="segmentsHeight: 32; segmentsWidth: 64"
+                material="roughness: 1; src: #jupiterAbd; normalMap: #jupiterNrm; normalScale: 0.2 0.2"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
+                </a-sphere>
+                <a-light type="point" color="#ffffff" intensity="10" position="0 1 2.6"></a-light>
+            </a-marker>
+            
+            <!-- SATURNO -->
+            <a-marker type="pattern" url="./marcadores/pattern-saturn.patt" id="markerSaturno">
+                <a-entity position="0 1 0">
+                    <a-sphere radius="0.5" geometry="segmentsHeight: 32; segmentsWidth: 64"
+                    material="roughness: 1; src: #saturnAbd"
+                    animation="property: rotation; to: 0 360 0; loop: true; dur: 7000; easing: linear">
+                    </a-sphere>
+                    <a-entity gltf-model="#saturnRingModel" material="roughness: 1; src: #saturnRingAbd; transparent: true; shader: flat" scale=".5 .5 .5"></a-entity>
+                </a-entity>
+                <a-light type="point" color="#ffffff" intensity="10" position="0 1 2.6"></a-light>
+            </a-marker>
+            
+            <!-- URANO -->
+            <a-marker type="pattern" url="./marcadores/pattern-uranus.patt" id="markerUrano">
+                <a-sphere radius="0.45" position="0 0.8 0" geometry="segmentsHeight: 32; segmentsWidth: 64"
+                material="roughness: 1; src: #uranusAbd"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 11000; easing: linear">
+                </a-sphere>
+                <a-light type="point" color="#ffffff" intensity="10" position="0 0.8 2.6"></a-light>
+            </a-marker>
+            
+            <!-- NEPTUNO -->
+            <a-marker type="pattern" url="./marcadores/pattern-neptune.patt" id="markerNetuno">
+                <a-sphere radius="0.45" position="0 0.8 0" geometry="segmentsHeight: 32; segmentsWidth: 64"
+                material="roughness: 1; src: #neptuneAbd"
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 13000; easing: linear">
+                </a-sphere>
+                <a-light type="point" color="#ffffff" intensity="10" position="0 0.8 2.6"></a-light>
+            </a-marker>
+
+            <a-light type="ambient" color="#ffffff" intensity="0.1"></a-light>
+            <a-entity camera></a-entity>
+        </a-scene>
+        
+        <script>
+            let audioAtual = null;
+            
+            const planetas = {
+                markerSol: { audio: null, emoji: "☀️", nome: "SOL" },
+                markerMercurio: { audio: "audioMercurio", emoji: "🟤", nome: "MERCÚRIO" },
+                markerVenus: { audio: "audioVenus", emoji: "🟡", nome: "VÉNUS" },
+                markerTerra: { audio: "audioTerra", emoji: "🌍", nome: "TERRA" },
+                markerMarte: { audio: "audioMarte", emoji: "🔴", nome: "MARTE" },
+                markerJupiter: { audio: "audioJupiter", emoji: "🟠", nome: "JÚPITER" },
+                markerSaturno: { audio: "audioSaturno", emoji: "🪐", nome: "SATURNO" },
+                markerUrano: { audio: "audioUrano", emoji: "🔵", nome: "URANO" },
+                markerNetuno: { audio: "audioNetuno", emoji: "💙", nome: "NEPTUNO" }
+            };
+            
+            function tocar(markerId) {
+                const p = planetas[markerId];
+                if (!p) return;
+                
+                if (audioAtual) {
+                    audioAtual.pause();
+                    audioAtual.currentTime = 0;
+                }
+                
+                if (p.audio) {
+                    const audio = document.getElementById(p.audio);
+                    if (audio) {
+                        audio.play().catch(e => console.log(e));
+                        audioAtual = audio;
+                    }
+                    document.getElementById("info").innerHTML = p.emoji + " " + p.nome + " 🎵";
+                } else {
+                    document.getElementById("info").innerHTML = p.emoji + " " + p.nome;
+                }
+            }
+            
+            function parar() {
+                if (audioAtual) {
+                    audioAtual.pause();
+                    audioAtual.currentTime = 0;
+                    audioAtual = null;
+                }
+                document.getElementById("info").innerHTML = "📷 Aponta para um marcador!";
+            }
+            
+            // Adicionar eventos a todos os marcadores
+            Object.keys(planetas).forEach(markerId => {
+                const marker = document.getElementById(markerId);
+                if (marker) {
+                    marker.addEventListener("markerFound", () => tocar(markerId));
+                    marker.addEventListener("markerLost", parar);
+                }
+            });
+        </script>
+    </body>
+</html>
